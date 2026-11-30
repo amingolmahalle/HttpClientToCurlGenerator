@@ -32,7 +32,7 @@ internal static class Extensions
             : stringBuilder.ToString();
     }
 
-    internal static StringBuilder AddAbsoluteUrl(this StringBuilder stringBuilder, string baseAddress, Uri requestUri)
+    internal static StringBuilder AddAbsoluteUrl(this StringBuilder stringBuilder, string baseAddress, Uri requestUri, string[] redactedQueryParameters = null)
     {
         Uri baseAddressUri = Helpers.CreateUri(baseAddress);
         bool baseAddressIsAbsoluteUri = Helpers.CheckAddressIsAbsoluteUri(baseAddressUri);
@@ -42,8 +42,11 @@ internal static class Extensions
 
         var encodedAddress = address.ApplyEncodeUri();
 
+        string finalAddress = (encodedAddress ?? address)
+            .RedactQueryParameters(redactedQueryParameters);
+
         return stringBuilder
-            .Append($"{AddSingleQuotationMark(encodedAddress ?? address)}")
+            .Append($"{AddSingleQuotationMark(finalAddress)}")
             .Append(' ');
 
         static string AddSingleQuotationMark(string address)

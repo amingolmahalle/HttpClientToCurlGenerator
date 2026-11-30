@@ -17,7 +17,7 @@ public class MyController(IHttpClientFactory httpClientFactory) : ControllerBase
 
     private async Task SendRemoteRequest(string httpClientName)
     {
-        string apiUrl = "https://jsonplaceholder.typicode.com/posts";
+        string apiUrl = "https://jsonplaceholder.typicode.com/posts?userId=1&token=secret123&apiKey=my-secret-api-key";
 
         try
         {

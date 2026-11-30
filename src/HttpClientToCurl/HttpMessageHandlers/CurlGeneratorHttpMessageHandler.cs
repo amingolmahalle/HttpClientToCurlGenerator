@@ -1,4 +1,5 @@
-﻿using HttpClientToCurl.Config;
+﻿
+using HttpClientToCurl.Config;
 using HttpClientToCurl.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -17,6 +18,7 @@ public class CurlGeneratorHttpMessageHandler(
         CancellationToken cancellationToken)
     {
         var config = _monitorConfig.CurrentValue;
+
         if (config.Enable)
         {
             if (config.ShowOnConsole?.TurnOn ?? false)
@@ -27,6 +29,7 @@ public class CurlGeneratorHttpMessageHandler(
                     consoleConfig.EnableCodeBeautification = config.ShowOnConsole.EnableCodeBeautification;
                     consoleConfig.EnableCompression = config.ShowOnConsole.EnableCompression;
                     consoleConfig.NeedAddDefaultHeaders = config.ShowOnConsole.NeedAddDefaultHeaders;
+                    consoleConfig.RedactedQueryParameters = config.ShowOnConsole.RedactedQueryParameters;
                 });
             }
 
@@ -39,6 +42,7 @@ public class CurlGeneratorHttpMessageHandler(
                     fileConfig.NeedAddDefaultHeaders = config.SaveToFile.NeedAddDefaultHeaders;
                     fileConfig.Path = config.SaveToFile.Path;
                     fileConfig.Filename = config.SaveToFile.Filename;
+                    fileConfig.RedactedQueryParameters = config.SaveToFile.RedactedQueryParameters;
                 });
             }
 
@@ -51,6 +55,7 @@ public class CurlGeneratorHttpMessageHandler(
                         stringConfig.TurnOn = true;
                         stringConfig.EnableCompression = config.SendToLogger.EnableCompression;
                         stringConfig.NeedAddDefaultHeaders = config.SendToLogger.NeedAddDefaultHeaders;
+                        stringConfig.RedactedQueryParameters = config.SendToLogger.RedactedQueryParameters;
                     });
 
                     _logger.Log(config.SendToLogger.LogLevel, curl);
@@ -58,7 +63,6 @@ public class CurlGeneratorHttpMessageHandler(
             }
         }
 
-        var response = base.SendAsync(httpRequestMessage, cancellationToken);
-        return response;
+        return base.SendAsync(httpRequestMessage, cancellationToken);
     }
 }

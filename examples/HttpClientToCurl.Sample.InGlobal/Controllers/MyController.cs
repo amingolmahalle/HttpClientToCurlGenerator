@@ -12,7 +12,7 @@ public class MyController(HttpClient httpClient) : ControllerBase
     [HttpGet]
     public async Task Send()
     {
-        string apiUrl = "https://jsonplaceholder.typicode.com/posts";
+        string apiUrl = "https://jsonplaceholder.typicode.com/posts?userId=1&token=secret123&apiKey=my-secret-api-key";
 
         try
         {
