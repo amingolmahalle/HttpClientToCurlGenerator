@@ -9,7 +9,7 @@ public sealed class HttpDeleteBuilder : BaseBuilder
     {
         return _stringBuilder
             .Initialize(httpRequestMessage.Method)
-            .AddAbsoluteUrl(httpClient.BaseAddress?.AbsoluteUri, httpRequestMessage.RequestUri)
+            .AddAbsoluteUrl(httpClient.BaseAddress?.AbsoluteUri, httpRequestMessage.RequestUri, config?.RedactedQueryParameters)
             .AddHeaders(httpClient, httpRequestMessage, config?.RedactedHeaders, config?.NeedAddDefaultHeaders ?? new BaseConfig().NeedAddDefaultHeaders)?
             .Finalize(config?.EnableCompression ?? new BaseConfig().EnableCompression);
     }
@@ -18,7 +18,7 @@ public sealed class HttpDeleteBuilder : BaseBuilder
     {
         return _stringBuilder
           .Initialize(httpRequestMessage.Method)
-          .AddAbsoluteUrl(baseAddress?.AbsoluteUri, httpRequestMessage.RequestUri)
+          .AddAbsoluteUrl(baseAddress?.AbsoluteUri, httpRequestMessage.RequestUri, config?.RedactedQueryParameters)
           .AddHeaders(httpRequestMessage, config?.RedactedHeaders)?
           .Finalize(config?.EnableCompression ?? new BaseConfig().EnableCompression);
     }

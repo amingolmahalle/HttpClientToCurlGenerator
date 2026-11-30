@@ -7,7 +7,7 @@ public static class ApiCaller
 {
     // Create an instance of HttpClient
     private static readonly HttpClient Client = new();
-    private const string ApiUrl = "https://jsonplaceholder.typicode.com/posts";
+    private const string ApiUrl = "https://jsonplaceholder.typicode.com/posts?userId=1&token=secret123&apiKey=my-secret-api-key";
 
     public static async Task MakeApiCall()
     {
@@ -68,6 +68,7 @@ public static class ApiCaller
             config.NeedAddDefaultHeaders = true; // Specify if default headers should be included
             config.Filename = "curl_commands"; // Specify the file name
             config.Path = @"C:\Path\To\Directory"; // Specify the directory path !!
+            config.RedactedQueryParameters = ["token", "apiKey"];
         });
 
         Console.WriteLine("Done.");
@@ -86,6 +87,7 @@ public static class ApiCaller
             config.NeedAddDefaultHeaders = true; // Specify if default headers should be included
             config.Filename = "curl_commands"; // Specify the file name
             config.Path = @"C:\Path\To\Directory"; // Specify the directory path !!
+            config.RedactedQueryParameters = ["token", "apiKey"];
         });
 
         Console.WriteLine("Done.");
